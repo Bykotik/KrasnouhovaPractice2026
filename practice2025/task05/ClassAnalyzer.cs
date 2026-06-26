@@ -27,12 +27,9 @@ namespace task05
                 return Enumerable.Empty<string>();
 
             var parameters = method.GetParameters()
-                                   .Select(p => p.Name)
-                                   .ToList();
+                                   .Select(p => p.Name);
 
-            parameters.Add($"return: {method.ReturnType.Name}");
-
-            return parameters!; 
+            return parameters.Concat(new[] { $"return: {method.ReturnType.Name}" });
         }
 
         public IEnumerable<string> GetAllFields()

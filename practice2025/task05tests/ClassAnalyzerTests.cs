@@ -5,27 +5,28 @@ using task05;
 
 namespace task05tests
 {
-    // Тестовый класс для проверки
     public class TestClass
     {
         public int PublicField = 0;
-        private string _privateField = "";  
+        private string _privateField = "";
         public int Property { get; set; }
 
         public void Method() { }
     }
 
-    // Класс с атрибутом
     [Serializable]
     public class AttributedClass { }
 
-    // Класс без атрибутов
     public class PlainClass { }
 
-    // Класс с методом, имеющим параметры
     public class MethodWithParamsClass
     {
         public int Calculate(int x, string y) => 0;
+    }
+
+    public class MethodWithoutParamsClass
+    {
+        public string GetMessage() => "Hello";
     }
 
     public class ClassAnalyzerTests
@@ -94,6 +95,16 @@ namespace task05tests
         }
 
         [Fact]
+        public void GetMethodParams_WorksForMethodWithoutParameters()
+        {
+            var analyzer = new ClassAnalyzer(typeof(MethodWithoutParamsClass));
+            var result = analyzer.GetMethodParams("GetMessage").ToList();
+
+            Assert.Single(result);
+            Assert.Contains("return: String", result);
+        }
+
+        [Fact]
         public void GetMethodParams_ReturnsEmptyForNonExistentMethod()
         {
             var analyzer = new ClassAnalyzer(typeof(TestClass));
@@ -108,7 +119,6 @@ namespace task05tests
             var analyzer = new ClassAnalyzer(typeof(TestClass));
             var methods = analyzer.GetPublicMethods();
 
-            // ToString, Equals, GetHashCode — унаследованы от object
             Assert.DoesNotContain("ToString", methods);
             Assert.DoesNotContain("Equals", methods);
         }
