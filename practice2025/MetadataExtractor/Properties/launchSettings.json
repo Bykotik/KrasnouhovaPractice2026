@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "MetadataExtractor": {
+      "commandName": "Project",
+      "commandLineArgs": "   C:\\Users\\By_kotik\\source\\repos\\KrasnouhovaPractice2026\\practice2025\\FileSystemCommands\\bin\\Debug\\net8.0\\FileSystemCommands.dll"
+    }
+  }
+}
