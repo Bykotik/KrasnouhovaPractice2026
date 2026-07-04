@@ -55,8 +55,15 @@ namespace PluginHost
             foreach (var (type, attr) in sortedPlugins)
             {
                 Console.WriteLine($"Загрузка: {type.Name}");
-                var instance = (IPlugin)Activator.CreateInstance(type);
-                instance.Execute();
+                var instance = Activator.CreateInstance(type) as IPlugin;
+                if (instance != null)
+                {
+                    instance.Execute();
+                }
+                else
+                {
+                    Console.WriteLine($"Не удалось создать экземпляр {type.Name}");
+                }
                 Console.WriteLine();
             }
 
