@@ -10,8 +10,4 @@
     <ProjectReference Include="..\PluginLib\PluginLib.csproj" />
   </ItemGroup>
 
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="xcopy &quot;$(TargetDir)$(TargetFileName)&quot; &quot;$(SolutionDir)PluginHost\Plugins\&quot; /Y" />
-  </Target>
-
 </Project>
