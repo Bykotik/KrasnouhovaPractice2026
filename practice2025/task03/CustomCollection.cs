@@ -9,9 +9,19 @@ namespace task03
     {
         private readonly List<T> _items = new List<T>();
 
-        public void Add(T item) => _items.Add(item);
+        public void Add(T item)
+        {
+            if (item == null)
+                throw new ArgumentNullException(nameof(item));
+            _items.Add(item);
+        }
 
-        public bool Remove(T item) => _items.Remove(item);
+        public bool Remove(T item)
+        {
+            if (item == null)
+                throw new ArgumentNullException(nameof(item));
+            return _items.Remove(item);
+        }
 
         public int Count => _items.Count;
 
@@ -37,6 +47,11 @@ namespace task03
 
         public IEnumerable<T> FilterAndSort(Func<T, bool> predicate, Func<T, IComparable> keySelector)
         {
+            if (predicate == null)
+                throw new ArgumentNullException(nameof(predicate));
+            if (keySelector == null)
+                throw new ArgumentNullException(nameof(keySelector));
+
             return _items
                 .Where(predicate)
                 .OrderBy(keySelector);
