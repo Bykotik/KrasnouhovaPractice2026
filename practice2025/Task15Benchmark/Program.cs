@@ -110,14 +110,14 @@ class Program
     {
         var plt = new ScottPlot.Plot();
 
-        double[] xs = results.Select(r => (double)r.threads).ToArray();
-        double[] ys = results.Select(r => r.time).ToArray();
+        double[] xs = results.Select(r => r.time).ToArray();             
+        double[] ys = results.Select(r => (double)r.threads).ToArray();  
 
         plt.Add.Scatter(xs, ys);
 
         plt.Title("Зависимость времени вычисления от количества потоков");
-        plt.XLabel("Количество потоков");
-        plt.YLabel("Время (мс)");
+        plt.XLabel("Время (мс)");
+        plt.YLabel("Количество потоков");
 
         plt.SavePng("performance_chart.png", 600, 400);
         Console.WriteLine("График сохранён: performance_chart.png");
