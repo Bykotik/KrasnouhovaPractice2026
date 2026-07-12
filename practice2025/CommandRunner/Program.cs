@@ -12,31 +12,53 @@ if (!File.Exists(dllPath))
     return;
 }
 
-
-var assembly = Assembly.LoadFrom(dllPath);
-
-var commandTypes = assembly.GetTypes()
-    .Where(t => typeof(ICommand).IsAssignableFrom(t) && !t.IsInterface);
-
-foreach (var commandType in commandTypes)
+try
 {
-    Console.WriteLine($"\nЗагрузка команды: {commandType.Name}");
+    var assembly = Assembly.LoadFrom(dllPath);
 
-    ICommand command = null;
+    var commandTypes = assembly.GetTypes()
+        .Where(t => typeof(ICommand).IsAssignableFrom(t) && !t.IsInterface);
 
-    if (commandType.Name == "DirectorySizeCommand")
+    foreach (var commandType in commandTypes)
     {
-        command = (ICommand)Activator.CreateInstance(commandType, Environment.CurrentDirectory);
+        Console.WriteLine($"\nЗагрузка команды: {commandType.Name}");
+
+        ICommand command = null;
+
+        if (commandType.Name == "DirectorySizeCommand")
+        {
+            command = (ICommand)Activator.CreateInstance(commandType, Environment.CurrentDirectory);
+        }
+        else if (commandType.Name == "FindFilesCommand")
+        {
+            command = (ICommand)Activator.CreateInstance(commandType, Environment.CurrentDirectory, "*.cs");
+        }
+
+        if (command != null)
+        {
+            command.Execute();
+        }
     }
-    else if (commandType.Name == "FindFilesCommand")
-    {
-        command = (ICommand)Activator.CreateInstance(commandType, Environment.CurrentDirectory, "*.cs");
-    }
 
-    if (command != null)
+    Console.WriteLine("\nЗавершено");
+}
+catch (FileNotFoundException ex)
+{
+    Console.WriteLine($"Файл DLL не найден: {ex.Message}");
+}
+catch (BadImageFormatException ex)
+{
+    Console.WriteLine($"Неверный формат DLL: {ex.Message}");
+}
+catch (ReflectionTypeLoadException ex)
+{
+    Console.WriteLine($"Ошибка загрузки типов из DLL: {ex.Message}");
+    foreach (var loaderEx in ex.LoaderExceptions)
     {
-        command.Execute();
+        Console.WriteLine($"  - {loaderEx.Message}");
     }
 }
-
-Console.WriteLine("\nЗавершено");
+catch (Exception ex)
+{
+    Console.WriteLine($"Неожиданная ошибка при загрузке DLL: {ex.Message}");
+}
