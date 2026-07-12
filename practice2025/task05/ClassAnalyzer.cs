@@ -11,6 +11,8 @@ namespace task05
 
         public ClassAnalyzer(Type type)
         {
+            if (type == null)
+                throw new ArgumentNullException(nameof(type));
             _type = type;
         }
 
@@ -46,8 +48,7 @@ namespace task05
 
         public bool HasAttribute<T>() where T : Attribute
         {
-            return _type.GetCustomAttributes(typeof(T), inherit: true)
-                        .Any();
+            return _type.IsDefined(typeof(T), inherit: true);
         }
     }
 }
