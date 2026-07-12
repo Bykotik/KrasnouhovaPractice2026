@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36623.8 d17.14
+VisualStudioVersion = 17.14.36623.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "task14", "task14\task14.csproj", "{003444C1-2AD5-4076-A83E-19BF12CDFA6E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "task14tests", "task14tests\task14tests.csproj", "{28679D60-2120-4A93-8BA6-3588E14300AD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task15Benchmark", "Task15Benchmark\Task15Benchmark.csproj", "{578DC74A-FE8D-48DB-ADF9-4B631B888057}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{28679D60-2120-4A93-8BA6-3588E14300AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{28679D60-2120-4A93-8BA6-3588E14300AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{28679D60-2120-4A93-8BA6-3588E14300AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{578DC74A-FE8D-48DB-ADF9-4B631B888057}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{578DC74A-FE8D-48DB-ADF9-4B631B888057}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{578DC74A-FE8D-48DB-ADF9-4B631B888057}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{578DC74A-FE8D-48DB-ADF9-4B631B888057}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
